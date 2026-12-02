@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Streamlit app for car price regression."""
+import pickle
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -18,7 +18,8 @@ st.title("Прогноз цены автомобиля")
 
 @st.cache_resource
 def load_artifact():
-    return joblib.load(MODEL_PATH)
+    with open(MODEL_PATH, "rb") as f:
+        return pickle.load(f)
 
 
 def add_features(df: pd.DataFrame) -> pd.DataFrame:

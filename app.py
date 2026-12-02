@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Streamlit app for car price regression."""
-import pickle
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).parent
 MODEL_PATH = ROOT / "model.pickle"
+REF_YEAR = 2020
 
 st.set_page_config(page_title="Car Price Predictor", layout="wide")
 st.title("Прогноз цены автомобиля")
@@ -17,8 +18,7 @@ st.title("Прогноз цены автомобиля")
 
 @st.cache_resource
 def load_artifact():
-    with open(MODEL_PATH, "rb") as f:
-        return pickle.load(f)
+    return joblib.load(MODEL_PATH)
 
 
 def add_features(df: pd.DataFrame) -> pd.DataFrame:
@@ -26,13 +26,17 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
     out["year2"] = out["year"] ** 2
     out["power_per_cc"] = out["max_power"] / out["engine"].replace(0, np.nan)
     out["log_km"] = np.log1p(out["km_driven"])
-    out["age"] = out["year"].max() - out["year"]
+    out["age"] = REF_YEAR - out["year"]
     out["torque_per_power"] = out["torque"] / out["max_power"].replace(0, np.nan)
     return out
 
 
-artifact = load_artifact()
-pipe = artifact["pipeline"]
+try:
+    artifact = load_artifact()
+    pipe = artifact["pipeline"]
+except Exception as e:
+    st.error(f"Не загрузился model.pickle: {e}")
+    st.stop()
 
 st.sidebar.header("Навигация")
 page = st.sidebar.radio("Раздел", ["EDA", "Инференс", "Веса модели"])

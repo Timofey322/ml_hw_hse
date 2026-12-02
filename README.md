@@ -39,18 +39,11 @@ streamlit run app.py
 
 ## Streamlit
 
-В `app.py` есть три вкладки: простой EDA, предсказание и веса модели.
+Приложение: https://mlhwhse-nfzhxxmiqmrfqeqvnxjb8g.streamlit.app/
+
+В `app.py` три вкладки: EDA, предсказание и веса модели.
 
 Локально:
 ```bash
 streamlit run app.py
 ```
-
-В облако:
-1. Залить этот репо на GitHub
-2. Зайти на https://share.streamlit.io
-3. New app → выбрать репо, файл `app.py`, ветку `main`
-4. Deploy
-
-Ссылка на приложение после деплоя:
-_сюда вставить ссылку со Streamlit Cloud_
